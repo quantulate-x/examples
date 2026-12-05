@@ -4,9 +4,7 @@
 //! statevector reference backend. Qubit 0 is the least-significant bit.
 
 use quosep_qci::{Circuit, Gate, GateOperation, Operation};
-use quosep_qsim::{
-    BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest,
-};
+use quosep_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest};
 
 fn gate(circuit: &mut Circuit, gate: Gate, target: u32) {
     circuit
