@@ -1,7 +1,7 @@
 //! Inspect the exact-equivalence rewrite neighborhood available to QShrink.
 
-use quantulate_x_qci::{Circuit, Gate, GateOperation, Operation};
-use quantulate_x_qshrink::proof_rewrite_candidates;
+use quosep_qci::{Circuit, Gate, GateOperation, Operation};
+use quosep_qshrink::proof_rewrite_candidates;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut circuit = Circuit::new(1);
