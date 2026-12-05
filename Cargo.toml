@@ -9,6 +9,7 @@ description = "Runnable examples for the Quantulate-X quantum software platform"
 [features]
 default = []
 cuda = ["dep:quantulate-x-qcuda"]
+qci-archive = ["quantulate-x-qci/archive"]
 
 [dependencies]
 quantulate-x-qci = { git = "https://github.com/quantulate-x/qci", rev = "b2e271783bd74fdbdab45001892e1e78ffbc14de", default-features = false }
@@ -23,3 +24,8 @@ quantulate-x-qcuda = { git = "https://github.com/quantulate-x/qcuda", rev = "8ac
 name = "cuda_statevector"
 path = "examples/cuda_statevector.rs"
 required-features = ["cuda"]
+
+[[example]]
+name = "qci_rkyv_archive"
+path = "examples/qci_rkyv_archive.rs"
+required-features = ["qci-archive"]
