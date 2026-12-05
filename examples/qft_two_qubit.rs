@@ -5,9 +5,7 @@
 //! phase, which does not affect this standalone circuit's measurement results.
 
 use quosep_qci::{Circuit, Control, Gate, GateOperation, Operation, Parameter};
-use quosep_qsim::{
-    BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest,
-};
+use quosep_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest};
 use std::f64::consts::FRAC_PI_2;
 
 fn single(circuit: &mut Circuit, gate: Gate, target: u32) {
