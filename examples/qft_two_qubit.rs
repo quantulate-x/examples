@@ -4,8 +4,8 @@
 //! operations. The decomposition differs from controlled-phase by a global
 //! phase, which does not affect this standalone circuit's measurement results.
 
-use quantulate_x_qci::{Circuit, Control, Gate, GateOperation, Operation, Parameter};
-use quantulate_x_qsim::{
+use quosep_qci::{Circuit, Control, Gate, GateOperation, Operation, Parameter};
+use quosep_qsim::{
     BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest,
 };
 use std::f64::consts::FRAC_PI_2;
