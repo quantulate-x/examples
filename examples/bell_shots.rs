@@ -1,7 +1,7 @@
 //! Measure a Bell state over reproducible stabilizer shots.
 
-use quantulate_x_qci::{Circuit, Control, Gate, GateOperation, Operation};
-use quantulate_x_qsim::{
+use quosep_qci::{Circuit, Control, Gate, GateOperation, Operation};
+use quosep_qsim::{
     BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest, ShotOutput,
 };
 
