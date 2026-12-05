@@ -23,3 +23,14 @@ jobs:
         run: cargo clippy --all-targets --all-features -- -D warnings
       - name: Test all targets and compile every example
         run: cargo test --all-targets --all-features
+      - name: Execute CPU examples
+        run: |
+          cargo run --example bell_statevector
+          cargo run --example bell_shots
+          cargo run --example trajectory_measurement_reset
+          cargo run --example backend_planning
+          cargo run --example proof_aware_optimization
+          cargo run --example proof_rewrite_scan
+          cargo run --example failure_shrinking
+          cargo run --example latex_execution_report
+          cargo run --features qci-archive --example qci_rkyv_archive
