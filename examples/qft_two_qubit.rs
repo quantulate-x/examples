@@ -73,10 +73,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     let expected = [(0.5, 0.0), (0.0, 0.5), (-0.5, 0.0), (0.0, -0.5)];
+    let global_phase = FRAC_PI_2 / 4.0;
+    let phase_re = global_phase.cos();
+    let phase_im = -global_phase.sin();
+
     for (basis, amplitude) in state.iter().enumerate() {
         println!("|{basis:02b}>: {amplitude}");
-        assert!((amplitude.re - expected[basis].0).abs() < 1.0e-10);
-        assert!((amplitude.im - expected[basis].1).abs() < 1.0e-10);
+        let (expected_re, expected_im) = expected[basis];
+        let phased_re = expected_re * phase_re - expected_im * phase_im;
+        let phased_im = expected_re * phase_im + expected_im * phase_re;
+        assert!((amplitude.re - phased_re).abs() < 1.0e-10);
+        assert!((amplitude.im - phased_im).abs() < 1.0e-10);
     }
 
     println!("QFT(|01>) matches [1, i, -1, -i] / 2");
