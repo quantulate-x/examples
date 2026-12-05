@@ -1,7 +1,7 @@
 //! Generate QProof-backed rewrite proposals without mutating the source circuit.
 
-use quantulate_x_qci::{Circuit, Gate, GateOperation, Operation};
-use quantulate_x_qopt::{ProofCatalog, generate_candidates};
+use quosep_qci::{Circuit, Gate, GateOperation, Operation};
+use quosep_qopt::{ProofCatalog, generate_candidates};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut circuit = Circuit::new(1);
