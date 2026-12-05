@@ -26,6 +26,8 @@ jobs:
       - name: Execute CPU examples
         run: |
           cargo run --example bell_statevector
+          cargo run --example grover_two_qubit
+          cargo run --example qft_two_qubit
           cargo run --example bell_shots
           cargo run --example trajectory_measurement_reset
           cargo run --example backend_planning
