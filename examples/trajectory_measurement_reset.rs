@@ -14,6 +14,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let result = run_trajectory(&circuit, 2026)?;
     println!("classical bits: {:?}", result.classical_bits);
     println!("measurement events: {:#?}", result.measurements);
-    println!("final state generators: {:#?}", result.stabilizer_generators);
+    println!("final state-vector dimension: {}", result.state.len());
     Ok(())
 }
