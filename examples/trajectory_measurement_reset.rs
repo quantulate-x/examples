@@ -1,7 +1,7 @@
 //! Demonstrate seeded measurement, classical-bit writes, and reset in QSim.
 
-use quantulate_x_qci::{Circuit, Gate, GateOperation, Operation};
-use quantulate_x_qsim::run_trajectory;
+use quosep_qci::{Circuit, Gate, GateOperation, Operation};
+use quosep_qsim::run_trajectory;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut circuit = Circuit::new(1);
