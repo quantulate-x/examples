@@ -3,8 +3,8 @@
 //! The oracle and diffuser use only QCI gates supported by the current
 //! statevector reference backend. Qubit 0 is the least-significant bit.
 
-use quantulate_x_qci::{Circuit, Gate, GateOperation, Operation};
-use quantulate_x_qsim::{
+use quosep_qci::{Circuit, Gate, GateOperation, Operation};
+use quosep_qsim::{
     BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest,
 };
 
