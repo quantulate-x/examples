@@ -13,10 +13,12 @@ git clone https://github.com/quantulate-x/examples
 cd examples
 cargo run --example bell_statevector
 cargo run --example bell_shots
+cargo run --example trajectory_measurement_reset
 cargo run --example backend_planning
 cargo run --example proof_aware_optimization
 cargo run --example failure_shrinking
 cargo run --example latex_execution_report
+cargo run --features qci-archive --example qci_rkyv_archive
 ```
 
 All examples use typed QCI builders. QCI intentionally has no JSON parser or general text-file interchange format yet, so these examples do not invent one.
@@ -27,11 +29,14 @@ All examples use typed QCI builders. QCI intentionally has no JSON parser or gen
 |---|---|---|
 | [Bell statevector](examples/bell_statevector.rs) | Build and validate a Bell circuit, then inspect its dense state vector | QCI, QSim |
 | [Bell shots](examples/bell_shots.rs) | Measure a Bell state over reproducible shots and aggregate classical outcomes | QCI, QSim |
+| [Trajectory + reset](examples/trajectory_measurement_reset.rs) | Inspect seeded measurement, classical writes, and reset | QCI, QSim |
+| [QCI rkyv archive](examples/qci_rkyv_archive.rs) | Validate, archive, inspect, and decode the optional Rust archive profile | QCI (archive feature) |
 | [Backend planning](examples/backend_planning.rs) | Profile a circuit, select a compatible backend, then dispatch the exact planned request | QCI, QPlanner, QSim |
 | [Proof-aware optimization](examples/proof_aware_optimization.rs) | Generate deterministic rewrite proposals with QProof theorem metadata | QCI, QOpt, QProof catalog |
 | [Failure shrinking](examples/failure_shrinking.rs) | Use a seeded QSim trajectory as a caller-owned failure oracle and reduce a circuit | QCI, QSim, QShrink |
 | [LaTeX execution report](examples/latex_execution_report.rs) | Turn a circuit, execution plan, and result into quantikz/physics LaTeX source | QCI, QPlanner, QSim, QReport |
 | [CUDA statevector](examples/cuda_statevector.rs) | Explicitly register and select the optional NVIDIA statevector backend | QCI, QSim, QPlanner, QCUDA |
+| [QCI rkyv archive](examples/qci_rkyv_archive.rs) | Round-trip QCI through the optional Rust archive profile | QCI |
 
 Run the optional CUDA example only on a machine with a compatible NVIDIA driver and NVRTC runtime:
 
