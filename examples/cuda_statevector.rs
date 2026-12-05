@@ -1,10 +1,10 @@
 //! Explicitly register and plan the optional NVIDIA CUDA statevector backend.
 //! Run only on a machine with a compatible NVIDIA driver and NVRTC runtime.
 
-use quantulate_x_qci::{Circuit, Control, Gate, GateOperation, Operation};
-use quantulate_x_qcuda::CudaBackend;
-use quantulate_x_qplanner::{BackendSelection, Planner};
-use quantulate_x_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionRequest};
+use quosep_qci::{Circuit, Control, Gate, GateOperation, Operation};
+use quosep_qcuda::CudaBackend;
+use quosep_qplanner::{BackendSelection, Planner};
+use quosep_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionRequest};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut circuit = Circuit::new(2);
