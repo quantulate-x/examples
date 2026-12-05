@@ -4,14 +4,21 @@
 //! statevector reference backend. Qubit 0 is the least-significant bit.
 
 use quantulate_x_qci::{Circuit, Gate, GateOperation, Operation};
-use quantulate_x_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest};
+use quantulate_x_qsim::{
+    BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest,
+};
 
 fn gate(circuit: &mut Circuit, gate: Gate, target: u32) {
-    circuit.operations.push(Operation::Gate(GateOperation::new(gate, vec![target])));
+    circuit
+        .operations
+        .push(Operation::Gate(GateOperation::new(gate, vec![target])));
 }
 
 fn cz(circuit: &mut Circuit, first: u32, second: u32) {
-    circuit.operations.push(Operation::Gate(GateOperation::new(Gate::Cz, vec![first, second])));
+    circuit.operations.push(Operation::Gate(GateOperation::new(
+        Gate::Cz,
+        vec![first, second],
+    )));
 }
 
 fn grover_for_marked_10() -> Circuit {
