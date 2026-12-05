@@ -1,6 +1,6 @@
 //! Round-trip a validated QCI circuit through the optional Rust archive profile.
 
-use quantulate_x_qci::{Circuit, Gate, GateOperation, Operation};
+use quosep_qci::{Circuit, Gate, GateOperation, Operation};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut circuit = Circuit::new(1);
