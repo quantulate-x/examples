@@ -1,8 +1,8 @@
 //! Reduce a circuit while preserving a caller-defined QSim measurement predicate.
 
-use quantulate_x_qci::{Circuit, Gate, GateOperation, Operation};
-use quantulate_x_qshrink::{CompletionStatus, OracleOutcome, ShrinkConfig, ShrinkRequest, shrink};
-use quantulate_x_qsim::run_trajectory;
+use quosep_qci::{Circuit, Gate, GateOperation, Operation};
+use quosep_qshrink::{CompletionStatus, OracleOutcome, ShrinkConfig, ShrinkRequest, shrink};
+use quosep_qsim::run_trajectory;
 
 fn measured_one() -> Circuit {
     let mut circuit = Circuit::new(2);
