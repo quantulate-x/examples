@@ -1,13 +1,20 @@
 //! Build a Bell state and execute it with QSim's dense statevector backend.
 
 use quantulate_x_qci::{Circuit, Control, Gate, GateOperation, Operation};
-use quantulate_x_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest};
+use quantulate_x_qsim::{
+    BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest,
+};
 
 fn bell_circuit() -> Circuit {
     let mut circuit = Circuit::new(2);
-    circuit.operations.push(Operation::Gate(GateOperation::new(Gate::H, vec![0])));
+    circuit
+        .operations
+        .push(Operation::Gate(GateOperation::new(Gate::H, vec![0])));
     let mut cnot = GateOperation::new(Gate::X, vec![1]);
-    cnot.controls.push(Control { qubit: 0, value: true });
+    cnot.controls.push(Control {
+        qubit: 0,
+        value: true,
+    });
     circuit.operations.push(Operation::Gate(cnot));
     circuit
 }
