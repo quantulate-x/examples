@@ -1,9 +1,9 @@
 //! Generate quantikz/physics LaTeX from a QCI circuit, QPlanner plan, and QSim output.
 
-use quantulate_x_qci::{Circuit, Control, Gate, GateOperation, Operation};
-use quantulate_x_qplanner::{BackendSelection, Planner};
-use quantulate_x_qreport::{LatexConfig, execution_report, render};
-use quantulate_x_qsim::{BackendRegistry, ExecutionMode, ExecutionRequest, ShotOutput};
+use quosep_qci::{Circuit, Control, Gate, GateOperation, Operation};
+use quosep_qplanner::{BackendSelection, Planner};
+use quosep_qreport::{LatexConfig, execution_report, render};
+use quosep_qsim::{BackendRegistry, ExecutionMode, ExecutionRequest, ShotOutput};
 use std::fs;
 
 fn measured_bell() -> Circuit {
