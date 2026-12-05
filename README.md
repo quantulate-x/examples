@@ -1,6 +1,6 @@
-# Quantulate-X Examples
+# Quosep Examples
 
-A runnable, version-pinned collection demonstrating the Quantulate-X platform as it exists today. The examples progress from circuit construction to simulation, backend planning, proof-aware optimization, failure-preserving shrinking, and LaTeX reporting.
+A runnable, version-pinned collection demonstrating the Quosep platform as it exists today. The examples progress from circuit construction to simulation, backend planning, proof-aware optimization, failure-preserving shrinking, and LaTeX reporting.
 
 **This repository is an executable companion to the component specifications, not a promise that every planned platform feature already exists.** Rust is the current implementation language. Haskell and Elixir integrations are not implemented here; Cap'n Proto remains the planned cross-language interchange boundary.
 
@@ -9,7 +9,7 @@ A runnable, version-pinned collection demonstrating the Quantulate-X platform as
 Requirements: stable Rust (1.85 or newer) and Git.
 
 ```sh
-git clone https://github.com/quantulate-x/examples
+git clone https://github.com/quosep/examples
 cd examples
 cargo run --example bell_statevector
 cargo run --example grover_two_qubit
@@ -83,7 +83,7 @@ The program writes `bell-execution.tex` in the current directory. QReport genera
 - `docs/component-coverage.md`: current component coverage and boundaries.
 - `docs/example-conventions.md`: conventions for adding examples.
 - `fixtures/`: fixture policy and future interchange-format notes.
-- `workflows/`: end-to-end workflows using the q9x CLI.
+- `workflows/`: end-to-end workflows using the quosep CLI.
 
 ## Validation
 
