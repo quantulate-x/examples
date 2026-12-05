@@ -12,6 +12,8 @@ Requirements: stable Rust (1.85 or newer) and Git.
 git clone https://github.com/quantulate-x/examples
 cd examples
 cargo run --example bell_statevector
+cargo run --example grover_two_qubit
+cargo run --example qft_two_qubit
 cargo run --example bell_shots
 cargo run --example trajectory_measurement_reset
 cargo run --example backend_planning
@@ -29,6 +31,8 @@ All examples use typed QCI builders. QCI intentionally has no JSON parser or gen
 | Example | Demonstrates | Components |
 |---|---|---|
 | [Bell statevector](examples/bell_statevector.rs) | Build and validate a Bell circuit, then inspect its dense state vector | QCI, QSim |
+| [Two-qubit Grover](examples/grover_two_qubit.rs) | Search four basis states and verify unit probability on the marked item | QCI, QSim |
+| [Two-qubit QFT](examples/qft_two_qubit.rs) | Apply QFT to |01} and verify its complex amplitudes | QCI, QSim |
 | [Bell shots](examples/bell_shots.rs) | Measure a Bell state over reproducible shots and aggregate classical outcomes | QCI, QSim |
 | [Trajectory + reset](examples/trajectory_measurement_reset.rs) | Inspect seeded measurement, classical writes, and reset | QCI, QSim |
 | [QCI rkyv archive](examples/qci_rkyv_archive.rs) | Round-trip QCI through the optional Rust archive profile | QCI (archive feature) |
