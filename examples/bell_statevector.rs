@@ -1,9 +1,7 @@
 //! Build a Bell state and execute it with QSim's dense statevector backend.
 
 use quosep_qci::{Circuit, Control, Gate, GateOperation, Operation};
-use quosep_qsim::{
-    BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest,
-};
+use quosep_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest};
 
 fn bell_circuit() -> Circuit {
     let mut circuit = Circuit::new(2);
