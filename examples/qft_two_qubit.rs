@@ -5,11 +5,15 @@
 //! phase, which does not affect this standalone circuit's measurement results.
 
 use quantulate_x_qci::{Circuit, Control, Gate, GateOperation, Operation, Parameter};
-use quantulate_x_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest};
+use quantulate_x_qsim::{
+    BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest,
+};
 use std::f64::consts::FRAC_PI_2;
 
 fn single(circuit: &mut Circuit, gate: Gate, target: u32) {
-    circuit.operations.push(Operation::Gate(GateOperation::new(gate, vec![target])));
+    circuit
+        .operations
+        .push(Operation::Gate(GateOperation::new(gate, vec![target])));
 }
 
 fn rz(circuit: &mut Circuit, target: u32, angle: f64) {
@@ -20,7 +24,10 @@ fn rz(circuit: &mut Circuit, target: u32, angle: f64) {
 
 fn cnot(circuit: &mut Circuit, control: u32, target: u32) {
     let mut operation = GateOperation::new(Gate::X, vec![target]);
-    operation.controls.push(Control { qubit: control, value: true });
+    operation.controls.push(Control {
+        qubit: control,
+        value: true,
+    });
     circuit.operations.push(Operation::Gate(operation));
 }
 
@@ -44,7 +51,9 @@ fn qft_of_one() -> Circuit {
     single(&mut circuit, Gate::H, 1);
     controlled_phase(&mut circuit, 0, 1, FRAC_PI_2);
     single(&mut circuit, Gate::H, 0);
-    circuit.operations.push(Operation::Gate(GateOperation::new(Gate::Swap, vec![0, 1])));
+    circuit
+        .operations
+        .push(Operation::Gate(GateOperation::new(Gate::Swap, vec![0, 1])));
 
     circuit
 }
@@ -63,12 +72,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("statevector backend returned an unexpected output".into());
     };
 
-    let expected = [
-        (0.5, 0.0),
-        (0.0, 0.5),
-        (-0.5, 0.0),
-        (0.0, -0.5),
-    ];
+    let expected = [(0.5, 0.0), (0.0, 0.5), (-0.5, 0.0), (0.0, -0.5)];
     for (basis, amplitude) in state.iter().enumerate() {
         println!("|{basis:02b}>: {amplitude}");
         assert!((amplitude.re - expected[basis].0).abs() < 1.0e-10);
