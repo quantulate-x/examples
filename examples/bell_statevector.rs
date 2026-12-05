@@ -1,7 +1,7 @@
 //! Build a Bell state and execute it with QSim's dense statevector backend.
 
 use quantulate_x_qci::{Circuit, Control, Gate, GateOperation, Operation};
-use quantulate_x_qsim::{ExecutionMode, ExecutionRequest, ExecutionOutput, BackendRegistry};
+use quantulate_x_qsim::{BackendId, BackendRegistry, ExecutionMode, ExecutionOutput, ExecutionRequest};
 
 fn bell_circuit() -> Circuit {
     let mut circuit = Circuit::new(2);
@@ -18,7 +18,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let registry = BackendRegistry::new();
     let output = registry.execute_by_id(
-        &"cpu.statevector".parse()?,
+        &BackendId::new("cpu.statevector")?,
         &circuit,
         ExecutionRequest::new(ExecutionMode::StateVector, 0),
     )?;
