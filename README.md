@@ -17,6 +17,7 @@ cargo run --example trajectory_measurement_reset
 cargo run --example backend_planning
 cargo run --example proof_aware_optimization
 cargo run --example failure_shrinking
+cargo run --example proof_rewrite_scan
 cargo run --example latex_execution_report
 cargo run --features qci-archive --example qci_rkyv_archive
 ```
@@ -34,6 +35,7 @@ All examples use typed QCI builders. QCI intentionally has no JSON parser or gen
 | [Backend planning](examples/backend_planning.rs) | Profile a circuit, select a compatible backend, then dispatch the exact planned request | QCI, QPlanner, QSim |
 | [Proof-aware optimization](examples/proof_aware_optimization.rs) | Generate deterministic rewrite proposals with QProof theorem metadata | QCI, QOpt, QProof catalog |
 | [Failure shrinking](examples/failure_shrinking.rs) | Use a seeded QSim trajectory as a caller-owned failure oracle and reduce a circuit | QCI, QSim, QShrink |
+| [QShrink proof rewrite scan](examples/proof_rewrite_scan.rs) | Inspect proof-backed rewrite candidates available to QShrink without running an oracle | QCI, QShrink, QProof catalog |
 | [LaTeX execution report](examples/latex_execution_report.rs) | Turn a circuit, execution plan, and result into quantikz/physics LaTeX source | QCI, QPlanner, QSim, QReport |
 | [CUDA statevector](examples/cuda_statevector.rs) | Explicitly register and select the optional NVIDIA statevector backend | QCI, QSim, QPlanner, QCUDA |
 
@@ -77,6 +79,7 @@ The program writes `bell-execution.tex` in the current directory. QReport genera
 - `docs/component-coverage.md`: current component coverage and boundaries.
 - `docs/example-conventions.md`: conventions for adding examples.
 - `fixtures/`: fixture policy and future interchange-format notes.
+- `workflows/`: end-to-end workflows using the q9x CLI.
 
 ## Validation
 
