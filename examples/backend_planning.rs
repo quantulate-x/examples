@@ -1,8 +1,8 @@
 //! Let QPlanner choose a compatible CPU backend, then execute the unchanged request.
 
-use quantulate_x_qci::{Circuit, Gate, GateOperation, Operation};
-use quantulate_x_qplanner::{BackendSelection, Planner};
-use quantulate_x_qsim::{BackendRegistry, ExecutionMode, ExecutionRequest};
+use quosep_qci::{Circuit, Gate, GateOperation, Operation};
+use quosep_qplanner::{BackendSelection, Planner};
+use quosep_qsim::{BackendRegistry, ExecutionMode, ExecutionRequest};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut circuit = Circuit::new(2);
